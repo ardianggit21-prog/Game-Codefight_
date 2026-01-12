@@ -1,0 +1,63 @@
+:root {
+    --bg-dark: #000;
+    --neon-blue: #2121ff;
+    --pac-yellow: #ffff00;
+    --dot-color: #ffb8ae;
+    --breakable: #444;
+    --tile-size: 30px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Fira Code', monospace;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header { text-align: center; padding: 20px; }
+.header h1 { font-family: 'Press Start 2P', cursive; font-size: 1.2rem; color: var(--pac-yellow); text-shadow: 2px 2px var(--neon-blue); }
+
+.score-board { font-family: 'Press Start 2P', cursive; margin: 15px; font-size: 1rem; color: #fff; }
+
+.main-container { display: flex; gap: 30px; padding: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* Labirin */
+#game-window { 
+    background: #000; 
+    padding: 10px; 
+    border: 4px solid var(--neon-blue); 
+    border-radius: 10px; 
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+#game-container { position: relative; }
+#game-grid { display: grid; }
+
+.tile { width: var(--tile-size); height: var(--tile-size); box-sizing: border-box; }
+.tile.wall { background-color: var(--neon-blue); border: 1px solid #000; border-radius: 4px; }
+.tile.dot { background: radial-gradient(circle, var(--dot-color) 20%, transparent 25%); }
+.tile.breakable { background-color: var(--breakable); border: 2px dashed #888; }
+.tile.target { background-color: #27ae60; box-shadow: inset 0 0 10px #2ecc71; border-radius: 4px; }
+
+#hero {
+    width: var(--tile-size); height: var(--tile-size);
+    background-color: var(--pac-yellow);
+    position: absolute; border-radius: 50%;
+    transition: all 0.2s linear; z-index: 10;
+    box-shadow: 0 0 10px var(--pac-yellow);
+}
+
+/* Editor VS Code Style */
+#editor-window { width: 380px; background: #1e1e1e; border: 1px solid #333; display: flex; flex-direction: column; }
+.editor-header { background: #333; padding: 8px 15px; font-size: 0.7rem; color: #888; }
+#code-editor { height: 400px; background: #1e1e1e; color: #dcdcaa; border: none; padding: 15px; font-family: 'Fira Code', monospace; font-size: 14px; resize: none; outline: none; }
+#run-btn { background: #0e639c; color: white; border: none; padding: 15px; cursor: pointer; font-weight: bold; font-family: 'Fira Code'; }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
+.modal-content { background: #252526; margin: 10% auto; padding: 30px; width: 40%; border: 2px solid var(--neon-blue); }
+.close { float: right; cursor: pointer; font-size: 24px; }
+.btn-book { background: #e67e22; border: none; color: white; padding: 10px 20px; cursor: pointer; font-family: 'Fira Code'; border-radius: 5px; }

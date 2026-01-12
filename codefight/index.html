@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code-Man Arcade Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>PIXEL CODE-MAN</h1>
+        <div class="score-board">SCORE: <span id="score">0</span></div>
+        <button class="btn-book" onclick="toggleBook()">📖 BUKU MANTRA</button>
+    </div>
+
+    <div class="main-container">
+        <div id="game-window">
+            <div id="game-container">
+                <div id="game-grid"></div>
+                <div id="hero"></div>
+            </div>
+        </div>
+
+        <div id="editor-window">
+            <div class="editor-header">logic.js - Visual Studio Code</div>
+            <textarea id="code-editor" spellcheck="false">
+// Makan semua titik dan capai kotak hijau!
+// Gunakan punch() untuk tembok abu-abu.
+
+moveRight();
+moveDown();
+punch();
+moveDown();
+</textarea>
+            <button id="run-btn" onclick="runCode()">▶ JALANKAN PROGRAM</button>
+        </div>
+    </div>
+
+    <div id="code-book" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleBook()">&times;</span>
+            <h2>📖 DOKUMENTASI KODE</h2>
+            <hr>
+            <ul>
+                <li><code>moveRight();</code> - Gerak ke kanan</li>
+                <li><code>moveLeft();</code> - Gerak ke kiri</li>
+                <li><code>moveUp();</code> - Gerak ke atas</li>
+                <li><code>moveDown();</code> - Gerak ke bawah</li>
+                <li><code>punch();</code> - Hancurkan tembok retak di sekitar</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
